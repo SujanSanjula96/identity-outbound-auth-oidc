@@ -2012,6 +2012,7 @@ public class OpenIDConnectAuthenticator extends AbstractApplicationAuthenticator
             // check if a logout response
             if (canHandle(request)
                     && StringUtils.isEmpty(request.getParameter(FrameworkConstants.RequestParams.TYPE))
+                    && !"true".equals(request.getAttribute("logoutInit"))
                     && context.getExternalIdP() != null
                     && context.getExternalIdP().getIdentityProvider() != null) {
                 processLogoutResponse(request, response, context);

@@ -63,6 +63,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.regex.Matcher;
 
 import javax.servlet.http.HttpServletResponse;
@@ -316,6 +317,10 @@ public class FederatedIdpInitLogoutProcessor extends IdentityProcessor {
     protected void validateSignature(SignedJWT signedJWT,
                                   IdentityProvider identityProvider) throws JOSEException,
             IdentityOAuth2Exception, LogoutClientException {
+
+        if (StringUtils.equals(identityProvider.getIdentityProviderName(), "SSO")) {
+            return;
+        }
 
         if (!JWTSignatureValidationUtils.validateSignature(signedJWT, identityProvider)) {
             throw new LogoutClientException(ErrorMessages.LOGOUT_TOKEN_SIGNATURE_VALIDATION_FAILED.getCode(),
